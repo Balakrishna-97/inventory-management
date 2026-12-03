@@ -106,7 +106,7 @@ export default {
   border-bottom: 1px solid #e2e8f0;
   padding: 0.75rem 0;
   position: sticky;
-  top: 70px;
+  top: var(--topbar-height);
   z-index: 90;
 }
 
@@ -190,5 +190,29 @@ export default {
 .reset-filters-btn svg {
   width: 18px;
   height: 18px;
+}
+
+/*
+ * On small screens the sidebar already takes a 64px rail, and four selects in one row
+ * (about 950px) would push the whole page into horizontal scroll. Let them wrap instead.
+ */
+@media (max-width: 1023px) {
+  /* Wrapped filters can be ~190px tall; pinning that would cover a quarter of a phone screen */
+  .filters-bar {
+    position: static;
+  }
+
+  .filters-container {
+    padding: 0 1rem;
+    align-items: flex-start;
+  }
+
+  .filters-grid {
+    flex-wrap: wrap;
+  }
+
+  .filter-select {
+    min-width: 120px;
+  }
 }
 </style>
